@@ -32,6 +32,7 @@
 /* A popover: the browser shows and hides it in the top layer; inset and margin undo its default centering. */
 .pg-card { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; width: 280px; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); font: 13px/1.4 system-ui, sans-serif; color: #222; }
 .pg-card > div { margin: 2px 0; }
+.pg-card > div > small { white-space: nowrap; } /* "Taught before" stats: too long a line moves them down whole */
 .pg-card footer { color: #999; font-size: 10px; margin-top: 6px; text-align: right; }
 /* min-height: a live lookup swaps its "Looking up" row for the answer, and the card shouldn't jump much. */
 .pg-card .pg-rmp { display: flex; align-items: center; gap: 10px; min-height: 32px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
