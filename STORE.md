@@ -16,7 +16,7 @@ Prepared 2026-12-11. Everything to paste into the Developer Dashboard, and what 
    https://github.com/Antoniodeoliveirasegura/past-grades. That repo started from one fresh commit; the earlier
    history stays private in `past-grades-history`, because its commits carried a personal email.
 3. **Privacy policy URL: done.**
-   https://github.com/Antoniodeoliveirasegura/past-grades/blob/main/past-grades-prototype/PRIVACY.md. Questions
+   https://github.com/Antoniodeoliveirasegura/past-grades/blob/main/PRIVACY.md. Questions
    go to the repo's issues, so no personal email is published.
 4. **Developer account.** A one-time registration fee and identity check, done by the owner at
    https://chrome.google.com/webstore/devconsole.
@@ -27,7 +27,7 @@ Prepared 2026-12-11. Everything to paste into the Developer Dashboard, and what 
 ## Package
 
 ```bash
-cd past-grades-prototype && rm -f dist/past-grades-1.0.0.zip && mkdir -p dist && (cd extension && zip -q -r -X ../dist/past-grades-1.0.0.zip . -x fake-grades.js -x '.*')
+rm -f dist/past-grades-1.0.0.zip && mkdir -p dist && (cd extension && zip -q -r -X ../dist/past-grades-1.0.0.zip . -x fake-grades.js -x '.*')
 ```
 
 1.1 MB. Leaves out `fake-grades.js`, which only the demo page uses. Bump `version` in `manifest.json` for every upload.
@@ -75,4 +75,4 @@ Not affiliated with Purdue University, RateMyProfessors or BoilerGrades. Free so
   and the schedule link from Purdue's Export dialog, given to BoilerIndy on the student's click. (The link opens the
   student's schedule like a key; ticking **Authentication information** too is the cautious choice.) Certify all
   three: not sold, not used for unrelated purposes, not used for creditworthiness or lending.
-- **Privacy policy:** https://github.com/Antoniodeoliveirasegura/past-grades/blob/main/past-grades-prototype/PRIVACY.md
+- **Privacy policy:** https://github.com/Antoniodeoliveirasegura/past-grades/blob/main/PRIVACY.md
