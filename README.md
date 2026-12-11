@@ -1,8 +1,37 @@
-# Past Grades extension: design + prototype
+# Past Grades
 
-**Question this prototype answers:** what should a "past grades" browser extension look like on Purdue's
-class search page, before we touch BoilerGrades' real data or live API?
+A Chrome extension for Purdue students. On Purdue's Scheduling Assistant, point at a course number or an
+instructor's name:
 
+- **Course card:** the average GPA over past West Lafayette sections, and the spread of grades, A through F and W.
+- **Instructor card:** that instructor's past GPA in the course against the course average, and their
+  RateMyProfessors rating.
+
+On your Personal Schedule, choose Export, then Export iCalendar, and press **Add to BoilerIndy**:
+[BoilerIndy](https://www.boilerindy.app)'s setup opens with your class schedule link filled in.
+
+![An instructor card on the Scheduling Assistant](store/1-instructor-card.png)
+
+## Install
+
+Chrome Web Store: coming soon. Until then, download this repository, open `chrome://extensions`, turn on Developer
+mode, choose "Load unpacked" and pick the `extension/` folder. Click the toolbar icon for the steps.
+
+## Privacy
+
+The grades ship inside the extension. Opening an instructor's card sends their last name to RateMyProfessors; your
+schedule link goes to BoilerIndy only when you press Add to BoilerIndy. No accounts, tracking or analytics.
+Details: [PRIVACY.md](PRIVACY.md). Questions and bugs: [issues](https://github.com/Antoniodeoliveirasegura/past-grades/issues).
+
+## Credits
+
+Grade data from [BoilerGrades](https://github.com/eduxstad/boiler-grades) by Erik Duxstad, from Purdue's public
+records; ratings from RateMyProfessors. Not affiliated with Purdue University, RateMyProfessors or BoilerGrades.
+Free software under the GPL-3.0 (see License below).
+
+## Development
+
+It began as a design prototype: what should a "past grades" extension look like on Purdue's class search page?
 **Answer (2026-12-08):** variant C, hover cards. The page stays untouched until you point at a name.
 The card's states (taught before, new, Indianapolis section, two names on a section, small sample,
 course title) are on the design canvas: https://claude.ai/artifact/4atFhnDgU8t1fcLBme7CRf
@@ -14,18 +43,16 @@ The demo page stays fake: 2,366 generated sections, 26 real-looking course codes
 (names like "Ashgrove, Linden N." so nobody real is ever shown next to made-up grades), Spring 2019 to Spring 2026.
 70 of the 98 also get fake RateMyProfessors scores; the rest show the "no profile matched" state.
 
-## Run it
+### Run the demo
 
 ```sh
 python3 -m http.server 8000
 ```
 
 Open http://localhost:8000/demo.html and flip variants with the bottom bar or the left/right arrow keys
-(`?variant=A`, `B`, `C`). No install needed: the demo page runs the extension's scripts itself.
-
-To run it as a real Chrome extension: `chrome://extensions`, turn on Developer mode, "Load unpacked", pick the
-`extension/` folder. It runs on Purdue's Scheduling Assistant and on BoilerIndy; the demo page always runs its own
-copy, since the store build leaves the demo out. Publishing: `STORE.md`.
+(`?variant=A`, `B`, `C`). No install needed: the demo page runs the extension's scripts itself, even with the
+extension installed, since the extension only runs on Purdue's Scheduling Assistant and BoilerIndy.
+Publishing: `STORE.md`.
 
 ## Design
 
