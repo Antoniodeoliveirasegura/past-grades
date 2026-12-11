@@ -1,0 +1,48 @@
+/* PROTOTYPE styles. Everything is prefixed pg- so it cannot clash with the host page. */
+.pg-pill { display: inline-block; min-width: 34px; padding: 1px 6px; border-radius: 10px; color: #fff; font: 600 12px/18px system-ui, sans-serif; text-align: center; vertical-align: middle; }
+.pg-none { background: #9e9e9e; }
+.pg-strip { display: inline-flex; width: 90px; height: 8px; border-radius: 4px; overflow: hidden; vertical-align: middle; background: #eee; }
+.pg-strip i { display: block; height: 100%; }
+.pg-inline { margin-left: 10px; font-weight: 400; }
+.pg-inline > * { margin-right: 6px; }
+.pg-inline small, .pg-muted { color: #666; font-size: 12px; }
+
+.pg-hist { display: flex; gap: 6px; align-items: flex-end; height: 90px; margin: 8px 0; }
+.pg-hist > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 11px; color: #555; }
+.pg-hist i { display: block; width: 100%; border-radius: 3px 3px 0 0; min-height: 1px; }
+.pg-hist b { font-size: 12px; color: #222; }
+.pg-big { font: 700 34px/1.1 system-ui, sans-serif; }
+
+.pg-open { margin-left: 10px; font: 12px system-ui, sans-serif; padding: 2px 8px; border: 1px solid #999; border-radius: 4px; background: #fff; cursor: pointer; }
+.pg-open[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+.pg-with-panel { margin-right: 360px; }
+.pg-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 340px; overflow-y: auto; padding: 16px 16px 80px; background: #fff; box-shadow: -2px 0 12px rgb(0 0 0 / 0.15); font: 14px/1.4 system-ui, sans-serif; color: #222; z-index: 2147483000; box-sizing: border-box; }
+.pg-panel header { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; }
+.pg-panel header small, .pg-panel footer { color: #888; font-size: 11px; }
+.pg-panel h3 { font-size: 13px; margin: 16px 0 6px; color: #444; }
+.pg-spark { width: 100%; height: 60px; }
+.pg-spark polyline { fill: none; stroke: #333; stroke-width: 2; }
+.pg-spark line { stroke: #ddd; stroke-dasharray: 4 4; }
+.pg-list { list-style: none; padding: 0; margin: 0; }
+.pg-list li { display: flex; gap: 8px; align-items: flex-start; padding: 6px; border-radius: 6px; }
+.pg-list li small { display: block; color: #666; font-size: 11px; }
+.pg-now { background: #fff8e1; }
+
+.pg-hoverable { text-decoration: underline dotted #888; text-underline-offset: 3px; cursor: help; }
+/* A popover: the browser shows and hides it in the top layer; inset and margin undo its default centering. */
+.pg-card { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; width: 280px; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); font: 13px/1.4 system-ui, sans-serif; color: #222; }
+.pg-card > div { margin: 2px 0; }
+.pg-card footer { color: #999; font-size: 10px; margin-top: 6px; text-align: right; }
+/* min-height: a live lookup swaps its "Looking up" row for the answer, and the card shouldn't jump much. */
+.pg-card .pg-rmp { display: flex; align-items: center; gap: 10px; min-height: 32px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+.pg-rmp > b { font-size: 20px; line-height: 1; }
+.pg-rmp > span { flex: 1; font-weight: 600; font-size: 12px; }
+.pg-rmp small { display: block; font-weight: 400; color: #555; font-size: 11px; }
+.pg-rmp.pg-few > b { color: #6b7280; }
+.pg-rmp a { font-size: 12px; font-weight: 600; }
+
+.pg-switcher { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #111; color: #fff; border-radius: 999px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.35); font: 600 13px system-ui, sans-serif; z-index: 2147483647; }
+.pg-with-panel .pg-switcher { left: calc(50% - 170px); }
+.pg-switcher small { display: block; font-weight: 400; color: #aaa; font-size: 10px; }
+.pg-switcher span { text-align: center; }
+.pg-switcher button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #333; color: #fff; font-size: 18px; cursor: pointer; }
