@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert';
 
-const src = readFileSync(new URL('extension/grades.js', import.meta.url), 'utf8');
+assert(Map.groupBy, `needs Node 21 or later, this is ${process.version} (grades.js uses Map.groupBy, as Chrome 117+ has)`);
+const src =readFileSync(new URL('extension/grades.js', import.meta.url), 'utf8');
 const names = src.slice(src.indexOf('  const parseName = '), src.indexOf('  // 2. Stats'));
 const stats = src.slice(src.indexOf('  // 2. Stats'), src.indexOf('  const teachingNow = '));
 const load = (data) => new Function('window', `${names}${stats}; return { subjectName, otherCourses };`)({ PAST_GRADES: data });
