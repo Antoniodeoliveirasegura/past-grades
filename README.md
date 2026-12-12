@@ -236,6 +236,8 @@ Mixes are the usual answer ("pills from A, panel from B").
 
 - `make-fake-data.mjs`: regenerates `fake-grades.csv`, `extension/fake-grades.js` (grades and ratings) and `demo.html` (seeded, same output every run)
 - `check-names.mjs`: `node check-names.mjs` checks the name matching above
+- `check-also-taught.mjs`: `node check-also-taught.mjs` checks the instructor card's "Taught before" line: someone
+  new to a course is matched by name among past instructors of the same subject, and only when exactly one matches
 - `check-rmp.mjs`: `node check-rmp.mjs` checks the RateMyProfessors matching rules
 - `check-boilerindy.mjs`: `node check-boilerindy.mjs` checks which links the BoilerIndy hand-off accepts
 - `make-grades.py`: builds `extension/past-grades.js` from `boilergrades/grades.xlsx` (see "Grade data")

@@ -133,6 +133,29 @@
     const hits = [...new Set(rowsOf(code).map((r) => r.instructor))].filter((n) => sameName(n, pageName));
     return hits.length === 1 ? hits[0] : null;
   };
+  // Every course each instructor (named as the grade data writes them) taught, built on first use.
+  let taughtBy = null;
+  const taught = () => {
+    if (!taughtBy) {
+      taughtBy = new Map();
+      const add = (who, code) => taughtBy.set(who, (taughtBy.get(who) ?? new Set()).add(code));
+      const real = window.PAST_GRADES;
+      if (real) for (const code in real.courses) for (const [, who] of real.courses[code]) add(real.instructors[who], code);
+      else for (const [code, rows] of byCourse) for (const r of rows) add(r.instructor, code);
+    }
+    return taughtBy;
+  };
+  // Someone new to a course: the one past instructor of the same subject whose name matches, or null.
+  const subjectName = (code, pageName) => {
+    const subject = `${code.split(' ')[0]} `;
+    const hits = [...taught()].filter(([n, codes]) => sameName(n, pageName) && [...codes].some((c) => c.startsWith(subject)));
+    return hits.length === 1 ? hits[0][0] : null;
+  };
+  // Their other courses, most-taught first, each with the course's own average to compare against.
+  const otherCourses = (code, who) => [...taught().get(who) ?? []].filter((c) => c !== code)
+    .map((c) => ({ code: c, ...instructorStats(c, who), avg: courseStats(c)?.gpa }))
+    .filter((c) => c.gpa != null)
+    .sort((a, b) => b.sections - a.sections);
   const teachingNow = (course) => new Set(HOST.instructorCells(course).map((el) => pastName(HOST.code(course), el.textContent.trim())));
 
   // 3. Small drawing helpers shared by the variants.
@@ -288,7 +311,12 @@
           attach(el, () => {
             const past = pastName(code, name);
             const i = instructorStats(code, past);
-            if (!i) return `<b>${esc(name)}</b><p>Has not taught ${code} before (or not in this data).</p>${rmpFor(code, name, past)}`;
+            if (!i) {
+              const who = subjectName(code, name);
+              const others = who ? otherCourses(code, who) : [];
+              const line = (c) => `<div>${pill(c)} ${c.code} <small>${c.gpa - c.avg >= 0 ? '+' : ''}${(c.gpa - c.avg).toFixed(2)} vs avg, ${c.sections} section${c.sections === 1 ? '' : 's'}</small></div>`;
+              return `<b>${esc(name)}</b><p>Has not taught ${code} before (or not in this data).</p>${others.length ? `<p class="pg-muted">Taught before, as ${esc(who)}:</p>${others.slice(0, 3).map(line).join('')}${others.length > 3 ? `<p class="pg-muted">and ${others.length - 3} more</p>` : ''}` : ''}${rmpFor(code, name, past)}`;
+            }
             const diff = i.gpa - courseStats(code).gpa;
             return `<b>${esc(name)}</b><small> in ${code}</small><div class="pg-big" style="color:${color(i.gpa)}">${i.gpa.toFixed(2)}</div>
               <p class="pg-muted">${diff >= 0 ? '+' : ''}${diff.toFixed(2)} vs the course average &middot; ${i.sections} sections, last ${i.last}</p>${histogram(i.dist)}${rmpFor(code, name, past)}`;
